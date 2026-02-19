@@ -8,6 +8,14 @@ export default function Main() {
     const [recipe, setRecipe] = React.useState("")
     const [loading, setLoading] = React.useState(false)
     const [model, setModel] = React.useState("claude")
+    const recipeSection = React.useRef(null)
+    
+    React.useEffect(() => {
+        if (recipe !== "" && recipeSection.current !== null) {
+            recipeSection.current.scrollIntoView({behavior: "smooth"})
+        }
+    }, [recipe])
+
 
     function addIngredient(e) {
         e.preventDefault()
@@ -65,7 +73,7 @@ export default function Main() {
             </fieldset>
 
             {ingredients.length > 0 &&
-                <IngredientsList ingredients={ingredients} getRecipe={getRecipe} loading={loading} />
+                <IngredientsList ref={recipeSection} ingredients={ingredients} getRecipe={getRecipe} loading={loading} />
             }
 
             {loading && <p>AI is cooking… 🔥</p>}
