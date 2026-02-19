@@ -1,0 +1,1 @@
+This is a full stack project on React, node.js, express.js. So in this project i mainly focused on react. then got to a point where i wanted to add a second ai model then saw i had errors the implemented backend. With no knowledge of backend i got my code to work with the assistance of ChatGPT
